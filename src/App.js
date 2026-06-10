@@ -11,6 +11,8 @@ import ProtectedRoute from "./components/auth/ProtectedRoute";
 import HolidayCalendar from "./pages/HolidayCalendar";
 import UnderDevelopment from "./pages/UnderDevelopment";
 
+import UserLicenses from "./pages/userLicenses/UserLicenses";
+
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
@@ -29,19 +31,19 @@ function App() {
         <Route path="/under-development" element={<UnderDevelopment />} />
 
         <Route
-          path="/profile"
+          path="/holiday-calendar"
           element={
             <ProtectedRoute>
-              <UnderDevelopment />
+              <HolidayCalendar />
             </ProtectedRoute>
           }
         />
 
         <Route
-          path="/holiday-calendar"
+          path="/user-licenses"
           element={
             <ProtectedRoute>
-              <HolidayCalendar />
+              <UserLicenses />
             </ProtectedRoute>
           }
         />

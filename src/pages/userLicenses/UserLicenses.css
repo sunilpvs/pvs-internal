@@ -1,0 +1,257 @@
+.user-licenses-page {
+  background:
+    radial-gradient(circle at top left, rgba(46, 49, 146, 0.12), transparent 32%),
+    radial-gradient(circle at top right, rgba(15, 46, 104, 0.08), transparent 26%),
+    linear-gradient(180deg, #f5f7fb 0%, #eef2f8 100%);
+  min-height: 100%;
+  padding-bottom: 3.5rem;
+}
+
+.user-licenses-hero {
+  background: linear-gradient(135deg, #1f2d3d 0%, #2e3192 58%, #4060a8 100%);
+  color: #ffffff;
+  padding: 3.5rem 0 2.5rem;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.user-licenses-title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.user-licenses-subtitle {
+  margin: 0.85rem 0 0;
+  max-width: 720px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.user-licenses-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.user-licenses-breadcrumb-link {
+  color: #ffffff;
+  text-decoration: none;
+  transition: opacity 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.user-licenses-breadcrumb-link:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+}
+
+.user-licenses-breadcrumb-separator {
+  opacity: 0.7;
+}
+
+.user-licenses-content {
+  margin-top: -1.5rem;
+}
+
+.user-licenses-alert,
+.user-licenses-empty {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(31, 45, 61, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(31, 45, 61, 0.08);
+  padding: 1.4rem 1.5rem;
+}
+
+.user-licenses-alert {
+  color: #8b1e2d;
+  margin-bottom: 1rem;
+}
+
+.user-licenses-empty {
+  text-align: center;
+}
+
+.user-licenses-empty h2 {
+  margin: 0;
+  color: #1f2d3d;
+  font-size: 1.4rem;
+}
+
+.user-licenses-empty p {
+  margin: 0.6rem 0 0;
+  color: #59677a;
+}
+
+.user-licenses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
+
+.license-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 150px;
+  padding: 1.35rem 1.25rem 1.2rem;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, #ffffff 100%);
+  border: 1px solid rgba(31, 45, 61, 0.09);
+  box-shadow: 0 14px 35px rgba(31, 45, 61, 0.08);
+  transform: translateY(0);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+  animation: licenseCardEnter 300ms ease both;
+}
+
+.license-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(46, 49, 146, 0.08), transparent 45%);
+  opacity: 0;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+
+.license-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 22px 48px rgba(31, 45, 61, 0.14);
+  border-color: rgba(46, 49, 146, 0.22);
+}
+
+.license-card:hover::before {
+  opacity: 1;
+}
+
+.license-card-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1.4rem;
+}
+
+.license-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(31, 45, 61, 0.06);
+  color: #1f2d3d;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.license-name {
+  margin: 0;
+  color: #1f2d3d;
+  font-size: 1.3rem;
+  line-height: 1.35;
+  letter-spacing: 0.2px;
+  word-break: break-word;
+}
+
+.license-meta {
+  display: grid;
+  gap: 0.95rem;
+  margin: 1.25rem 0 0;
+}
+
+.license-meta dt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #6a7687;
+}
+
+.license-meta dd {
+  margin: 0.35rem 0 0;
+  color: #334155;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  word-break: break-all;
+}
+
+.license-card-loading {
+  animation:
+    licenseCardEnter 300ms ease both,
+    licensePulse 0.9s ease-in-out infinite;
+}
+
+.license-shimmer {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e6ebf3 0%, #f6f8fc 45%, #e6ebf3 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+
+.license-shimmer-pill {
+  width: 92px;
+  height: 28px;
+  margin-left: auto;
+}
+
+.license-shimmer-line {
+  height: 14px;
+  margin-top: 1rem;
+  border-radius: 10px;
+}
+
+@keyframes licenseCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes licensePulse {
+  0%,
+  100% {
+    box-shadow: 0 14px 35px rgba(31, 45, 61, 0.08);
+  }
+
+  50% {
+    box-shadow: 0 16px 36px rgba(31, 45, 61, 0.1);
+  }
+}
+
+@media (max-width: 768px) {
+  .user-licenses-hero {
+    padding: 2.8rem 0 2rem;
+  }
+
+  .user-licenses-content {
+    margin-top: -1rem;
+  }
+
+  .user-licenses-grid {
+    grid-template-columns: 1fr;
+  }
+}
