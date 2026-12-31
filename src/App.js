@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
@@ -15,10 +16,20 @@ import UserLicenses from "./pages/userLicenses/UserLicenses";
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import LmsLayout from "./pages/lms/LmsLayout";
+import LmsDashboard from "./pages/lms/LmsDashboard";
+import LmsApplyLeave from "./pages/lms/LmsApplyLeave";
+import LmsMyRequests from "./pages/lms/LmsMyRequests";
+import LmsRequestDetails from "./pages/lms/LmsRequestDetails";
+import LmsBalance from "./pages/lms/LmsBalance";
+import LmsApprovalInbox from "./pages/lms/LmsApprovalInbox";
+import FinancialInformation from "./pages/FinancialInformation";
+import Attendance from "./pages/Attendance";
 
 function App() {
   return (
     <BrowserRouter>
+      <Toaster position="top-right" reverseOrder={false} />
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -40,6 +51,19 @@ function App() {
         />
 
         <Route
+          path="/financial-information"
+          element={
+            <ProtectedRoute>
+              <FinancialInformation />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route path="/attendance" element={<ProtectedRoute><Attendance /></ProtectedRoute>} />
+        <Route path="/hr/attendance" element={<ProtectedRoute><Attendance /></ProtectedRoute>} />
+        <Route path="/manager/attendance-approvals" element={<ProtectedRoute><Attendance /></ProtectedRoute>} />
+
+        <Route
           path="/user-licenses"
           element={
             <ProtectedRoute>
@@ -47,6 +71,24 @@ function App() {
             </ProtectedRoute>
           }
         />
+
+        <Route
+          path="/lms"
+          element={
+            <ProtectedRoute>
+              <LmsLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<LmsDashboard />} />
+          <Route path="apply" element={<LmsApplyLeave />} />
+          <Route path="my-requests" element={<LmsMyRequests />} />
+          <Route path="request/:requestId" element={<LmsRequestDetails />} />
+          <Route path="my-balance" element={<LmsBalance />} />
+          <Route path="approval-inbox" element={<LmsApprovalInbox />} />
+        </Route>
+
         <Route path="*" element={<PageNotFound />} />
       </Routes>
       <Footer />

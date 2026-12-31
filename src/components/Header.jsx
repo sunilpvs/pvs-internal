@@ -8,7 +8,7 @@ import "../App.css";
 
 function Header() {
   const location = useLocation();
-  const { userData, isLoading } = useContext(AppContext);
+  const { userData, isLoading, rbac } = useContext(AppContext);
 
   const [hrOpen, setHrOpen] = useState(false);
   const [toolsOpen, setToolsOpen] = useState(false);
@@ -19,10 +19,11 @@ function Header() {
   const vmsPortalUrl = process.env.REACT_APP_VMS_PORTAL_URL;
   const amsPortalUrl = process.env.REACT_APP_AMS_PORTAL_URL;
   const adminPortalUrl = process.env.REACT_APP_ADMIN_PORTAL_URL;
-  const cmsPortalUrl = process.env.REACT_APP_CMS_PORTAL_URL;
   const policyUrl = process.env.REACT_APP_POLICY_URL;
 
   const isLoggedIn = Boolean(userData);
+  const permissions = rbac?.permissions || [];
+  const can = (permission) => Boolean(rbac?.is_super_user) || permissions.includes("*") || permissions.includes(permission);
 
   const handleLogout = async () => {
     await logoutUser();
@@ -57,6 +58,22 @@ function Header() {
                 <span className="dropdown-trigger">HUMAN RESOURCES ▾</span>
 
                 <div className={`dropdown-menu-simple nav-flyout ${hrOpen ? "show" : ""}`}>
+                  <Link to="/attendance">
+                    My Attendance
+                  </Link>
+                  {can("attendance.read.all") && (
+                    <Link to="/hr/attendance">
+                      Attendance Management
+                    </Link>
+                  )}
+                  {can("attendance.approve.assigned") && (
+                    <Link to="/manager/attendance-approvals">
+                      Attendance Approvals
+                    </Link>
+                  )}
+                  <Link to="/financial-information">
+                    Financial Information
+                  </Link>
                   <Link to="/holiday-calendar" target="_blank" rel="noopener noreferrer">
                     Holiday Calendar
                   </Link>
@@ -101,6 +118,10 @@ function Header() {
                       <i className="fas fa-arrow-up-right-from-square external-link-icon"></i>
                     </a>
                   )}
+                  <Link to="/lms/dashboard" className="tools-external-link">
+                    <span>Leave Management System</span>
+                    <i className="fas fa-calendar-check external-link-icon"></i>
+                  </Link>
                 </div>
               </div>
 

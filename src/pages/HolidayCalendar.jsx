@@ -128,11 +128,18 @@ const pickField = (item, candidates) => {
 };
 
 const getHolidayName = (item) =>
-  pickField(item, ["name", "title", "holiday", "holidayName", "holidayTitle"]) ||
+  pickField(item, [
+    "name",
+    "title",
+    "holiday",
+    "holidayName",
+    "holidayTitle",
+    "holiday_name",
+  ]) ||
   "-";
 
 const getHolidayDate = (item) =>
-  pickField(item, ["date", "holidayDate", "eventDate"]);
+  pickField(item, ["date", "holidayDate", "eventDate", "holiday_date"]);
 
 const splitLocations = (item) => {
   const raw =
